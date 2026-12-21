@@ -49,7 +49,7 @@ const PORTFOLIO_DATA = {
         {
           key: "interests",
           type: "array",
-          value: ["distributed systems", "CLI tools", "databases", "open source"]
+          value: ["Linux", "CLI tools", "Backend & Infra", "OSS Projects"]
         }
     ],
 
@@ -105,7 +105,29 @@ const PORTFOLIO_DATA = {
             sourceUrl: "https://github.com/XST-BD/RTPoll",
             visualType: "terminal"
         },
-    ]
+    ],
+
+    // Achievements — add, remove, or reorder entries here
+    achievements: [
+        {
+          badge: "3rd Place",
+          title: "UIU Beatcode 261",
+          meta: "Spring 2026",
+          description: "Top 3 in UIU Beatcode competitive programming contest."
+        },
+        {
+          badge: "5th Place",
+          title: "UIU Freshers Coding Challenge",
+          meta: "Summer 2025",
+          description: "Top 5 in UIU competitive programming contest."
+        },
+        {
+          badge: "Participant",
+          title: "UIU Hackday",
+          meta: "Hackathon",
+          description: "First ever hackathon of UIU."
+        }
+    ],
 };
 
     /**
@@ -440,6 +462,39 @@ function renderProjects() {
 }
 
 /**
+* Render Minimal Achievements Cards
+*/
+function renderAchievements() {
+    const container = document.getElementById("achievements-container");
+    if (!container || !PORTFOLIO_DATA.achievements) return;
+
+    container.innerHTML = PORTFOLIO_DATA.achievements
+      .map((item) => {
+        return `
+          <div class="bg-surface border border-white/5 rounded-md px-6 py-5 shadow-card flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+            <div class="space-y-1">
+              <div class="flex flex-wrap items-center gap-2.5">
+                <span class="px-2.5 py-0.5 text-xs font-mono font-medium rounded bg-indigoAccent/15 text-indigoAccent border border-indigoAccent/30">
+                  ${item.badge}
+                </span>
+                <h3 class="text-base font-semibold text-heading">
+                  ${item.title}
+                </h3>
+              </div>
+              <p class="text-[13.5px] sm:text-sm text-body">
+                ${item.description}
+              </p>
+            </div>
+            <span class="font-mono text-xs text-terminalMuted flex-shrink-0">
+              ${item.meta}
+            </span>
+          </div>
+        `;
+      })
+      .join("");
+}
+
+/**
  * Render Minimalist Footer Links
  */
 function renderFooter() {
@@ -473,5 +528,6 @@ document.addEventListener("DOMContentLoaded", () => {
     renderTerminal();
     renderExperience();
     renderProjects();
+    renderAchievements();
     renderFooter();
 });
