@@ -1,0 +1,59 @@
+body {
+      background-color: #1c1d21;
+      color: #eef0f8;
+      font-family: 'Inter', sans-serif;
+    }
+
+    /* Blinking terminal cursor animation */
+    @keyframes blink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+    .cursor-blink {
+      animation: blink 1.1s step-end infinite;
+    }
+
+    /* Signature diagonal chevron/triangle overlap between card image and text */
+    .project-visual-wrapper {
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Only apply the angled polygon overlay on md+ screens where cards are horizontal */
+    @media (min-width: 768px) {
+      .diagonal-white-cut {
+        position: absolute;
+        top: 0;
+        right: -1px;
+        bottom: 0;
+        width: 76px;
+        background: #25272e;
+        clip-path: polygon(100% 0, 100% 100%, 0 100%, 62% 50%, 0 0);
+        z-index: 20;
+      }
+
+      .diagonal-indigo-tint {
+        position: absolute;
+        top: 0;
+        right: 12px;
+        bottom: 0;
+        width: 96px;
+        background: rgba(124, 138, 255, 0.22);
+        clip-path: polygon(100% 0, 100% 100%, 0 100%, 62% 50%, 0 0);
+        z-index: 15;
+      }
+    }
+
+    /* Subtle hover lift on project cards */
+    .project-card {
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .project-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.6);
+    }
+
+    /* Toast notification */
+    #toast {
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
